@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTINK - Beli Domain Murah</title>
+<meta name="description" content="Cek dan beli domain .com, .id, co.id, my.id, web.id, or.id di OTINK. Bayar pakai QRIS.">
+<link rel="icon" href="img/senang.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#22409a;--deep:#0f2260;--sky:#e8efff;--mid:#c9d7ff;--ink:#14213d;--mute:#5d6b8f;--ok:#12805c;--bad:#b3261e;--bg:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{max-width:100%}
+body{font:500 16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+button,input{font:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05;color:var(--deep)}
+h1{font-size:clamp(2.6rem,7vw,4.6rem)}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);margin-bottom:8px}
+h3{font-size:1.5rem}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--mid)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav img{height:26px;width:auto;cursor:pointer}
+nav a{color:var(--blue);text-decoration:none;font-weight:700;margin-left:18px;font-size:.95rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;border:0;border-radius:14px;padding:13px 22px;font-weight:800;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{background:var(--deep);transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.btn.ghost:hover{background:var(--sky)}
+.btn.wa{background:#12805c}.btn.wa:hover{background:#0c5e43}
+.btn.block{width:100%}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero .wrap>*{min-width:0}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;align-items:end;padding-top:48px}
+.hero h1{color:#fff}
+.hero p.lead{margin:16px 0 24px;max-width:46ch;color:#dbe5ff;font-size:1.08rem}
+.hero .mas{position:relative}
+.hero .mas::before{content:"";position:absolute;inset:8% 4% 0;background:#fff;border-radius:50% 50% 0 0}
+.hero .mas img{position:relative;width:100%;max-width:400px;margin:0 auto}
+.search{display:flex;gap:8px;background:#fff;border-radius:18px;padding:8px;box-shadow:0 12px 30px rgba(8,20,70,.35)}
+.search{max-width:100%}
+.search .btn{flex:none;padding:13px 16px}
+.search input{flex:1;min-width:0;width:0;border:0;padding:10px 14px;font-size:1.1rem;font-weight:700;color:var(--ink);background:transparent}
+.search input:focus{outline:none}
+.hint{margin-top:10px;color:#cfdcff;font-size:.9rem}
+.err{color:#ffd2cf;font-weight:700;margin-top:10px;min-height:1.4em}
+section.blk{padding:64px 0}
+.sub{color:var(--mute);margin-bottom:26px;max-width:56ch}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.price{border:2px solid var(--mid);border-radius:18px;padding:18px;background:#fff}
+.price b{font:400 2rem Anton,sans-serif;color:var(--blue);display:block}
+.price span{font-size:1.05rem;font-weight:800}
+.price small{display:block;color:var(--mute);font-size:.82rem;margin-top:4px}
+.price.pop{background:var(--sky);border-color:var(--blue)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:s}
+.step{background:var(--sky);border-radius:18px;padding:20px;position:relative}
+.step::before{counter-increment:s;content:counter(s);font:400 1.6rem Anton,sans-serif;background:var(--blue);color:#fff;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;margin-bottom:10px}
+.step b{display:block;font-size:1.05rem;color:var(--deep)}
+.step span{font-size:.92rem;color:var(--mute)}
+.cta{background:var(--sky)}
+.cta .wrap{display:flex;align-items:center;gap:24px;justify-content:center;flex-wrap:wrap}
+.cta img{width:200px}
+/* app views */
+.view{padding:36px 0 70px;min-height:70vh}
+.card{background:#fff;border:2px solid var(--mid);border-radius:20px;padding:22px}
+.row{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:14px 4px;border-bottom:1px solid var(--sky);flex-wrap:wrap}
+.row:last-child{border:0}
+.dom{font-weight:800;font-size:1.1rem;word-break:break-all}
+.dom small{display:block;font-weight:500;font-size:.8rem;color:var(--mute)}
+.tag{font-size:.78rem;font-weight:800;padding:3px 10px;border-radius:99px;margin-left:6px}
+.tag.ok{background:#d8f5e9;color:var(--ok)}.tag.no{background:#fde4e2;color:var(--bad)}.tag.q{background:#fff1cc;color:#8a5a00}
+.row .pr{font-weight:800;color:var(--blue);margin-left:auto}
+.row.taken .dom{color:#8a94b0;text-decoration:line-through}
+.gh{margin:22px 0 6px;font-size:1.25rem}
+.top{display:flex;gap:18px;align-items:center;margin-bottom:22px}
+.top img{width:110px;flex:none}
+label{display:block;font-weight:800;margin:14px 0 6px;font-size:.92rem}
+.in{width:100%;border:2px solid var(--mid);border-radius:12px;padding:12px 14px;font-weight:600}
+.in:focus{outline:none;border-color:var(--blue)}
+.sum{background:var(--sky);border-radius:14px;padding:14px 16px;margin:6px 0 4px}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.sum .t{border-top:2px dashed var(--mid);margin-top:6px;padding-top:8px;font-weight:800;font-size:1.15rem;color:var(--blue)}
+.note{background:#fff1cc;color:#6b4700;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.92rem;font-weight:600}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.qr img{width:100%;height:auto}
+.qr{border:2px solid var(--mid);border-radius:18px;overflow:hidden;background:#fff}
+.nom{font:400 2.6rem Anton,sans-serif;color:var(--blue);line-height:1.1;margin:4px 0 12px}
+.stack{display:grid;gap:10px;margin-top:16px}
+.spin{width:54px;height:54px;border-radius:50%;border:6px solid var(--mid);border-top-color:var(--blue);animation:r 1s linear infinite;margin:0 auto 16px}
+@keyframes r{to{transform:rotate(360deg)}}
+.center{text-align:center;max-width:520px;margin:0 auto}
+.center img{width:220px;margin:0 auto 10px}
+footer{background:var(--deep);color:#b9c8f5;padding:28px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+footer img{height:22px;width:auto;filter:brightness(0) invert(1)}
+[hidden]{display:none!important}
+@media(max-width:760px){
+ .hero .wrap{grid-template-columns:1fr;padding-top:36px}
+ .hero .mas{max-width:300px;margin:0 auto;order:2}
+ .pay{grid-template-columns:1fr}
+ .top img{width:84px}
+ nav a.h{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><img src="img/logo.png" alt="OTINK" onclick="go('home')"><div><a class="h" href="#harga" onclick="go('home')">Harga</a><a class="h" href="#cara" onclick="go('home')">Cara beli</a><a href="#" id="navwa">Hubungi admin</a></div></div></nav>
+
+<!-- HOME -->
+<main id="v-home">
+<header class="hero"><div class="wrap">
+ <div style="padding-bottom:48px">
+  <h1>Cari nama domain kamu sekarang</h1>
+  <p class="lead">Ketik nama yang kamu mau, kami cek ke semua ekstensi sekaligus. Bayar pakai QRIS, domain diproses admin lewat WhatsApp.</p>
+  <form class="search" id="f1" autocomplete="off"><input id="q" placeholder="contoh: tokokopiku" aria-label="Nama domain" maxlength="63"><button class="btn">Cek domain</button></form>
+  <div class="err" id="err" role="alert"></div>
+  <div class="hint">Mulai dari Rp3.000 untuk my.id dan web.id.</div>
+ </div>
+ <div class="mas"><img src="img/sambut.webp" alt="Maskot OTINK menyambut" ></div>
+</div></header>
+
+<section class="blk" id="harga"><div class="wrap">
+ <h2>Daftar harga domain</h2><p class="sub">Harga per tahun, sudah final. Tidak ada biaya tambahan di checkout.</p>
+ <div class="prices" id="plist"></div>
+</div></section>
+
+<section class="blk" id="cara" style="background:#fff;padding-top:0"><div class="wrap">
+ <h2>Cara beli</h2><p class="sub">Empat langkah, semuanya dari HP.</p>
+ <div class="steps">
+  <div class="step"><b>Cek nama domain</b><span>Lihat mana yang masih bebas dan mana yang sudah terdaftar.</span></div>
+  <div class="step"><b>Pilih dan isi data</b><span>Pilih ekstensi, isi nama dan nomor WhatsApp.</span></div>
+  <div class="step"><b>Bayar lewat QRIS</b><span>Scan dari e-wallet atau m-banking, bayar sesuai nominal.</span></div>
+  <div class="step"><b>Konfirmasi ke admin</b><span>Pesanan terkirim otomatis ke WhatsApp admin.</span></div>
+ </div>
+</div></section>
+
+<section class="cta"><div class="wrap"><img src="img/laptop.webp" alt="Maskot OTINK membawa laptop" loading="lazy"><div><h2>Siap punya domain sendiri?</h2><p class="sub">Mulai dari mengecek nama favoritmu.</p><a class="btn" href="#q" onclick="document.getElementById('q').focus()">Cek domain sekarang</a></div></div></section>
+</main>
+
+<!-- RESULTS -->
+<main id="v-res" class="view" hidden><div class="wrap">
+ <div class="top"><img id="resimg" src="img/bingung.webp" alt=""><div><h2 id="restitle">Mengecek...</h2><p class="sub" style="margin:0" id="ressub"></p></div></div>
+ <form class="search" id="f2" style="border:2px solid var(--mid);box-shadow:none;margin-bottom:8px"><input id="q2" aria-label="Nama domain" maxlength="63"><button class="btn">Cek lagi</button></form>
+ <div id="reslist"></div>
+</div></main>
+
+<!-- CHECKOUT -->
+<main id="v-co" class="view" hidden><div class="wrap" style="max-width:620px">
+ <div class="top"><img src="img/malu.webp" alt=""><div><h2>Data pemesan</h2><p class="sub" style="margin:0">Admin pakai data ini untuk memproses domainmu.</p></div></div>
+ <form class="card" id="f3">
+  <div class="sum" id="cosum"></div>
+  <div class="note" id="conote" hidden>Domain co.id butuh dokumen identitas (KTP atau dokumen usaha). Kirim fotonya ke admin lewat WhatsApp setelah pembayaran.</div>
+  <label for="nm">Nama lengkap</label><input class="in" id="nm" required maxlength="60" autocomplete="name">
+  <label for="wa">Nomor WhatsApp kamu</label><input class="in" id="wa" required inputmode="tel" placeholder="08xxxxxxxxxx" maxlength="16" autocomplete="tel">
+  <div class="stack"><button class="btn block">Lanjut ke pembayaran</button><button type="button" class="btn ghost block" onclick="go('res')">Ganti domain</button></div>
+ </form>
+</div></main>
+
+<!-- PAYMENT -->
+<main id="v-pay" class="view" hidden><div class="wrap">
+ <div class="pay">
+  <div class="qr"><img src="img/qris.jpg" alt="QRIS pembayaran OTINK" ></div>
+  <div>
+   <h2>Bayar pakai QRIS</h2>
+   <p class="sub" style="margin-bottom:6px">Scan kode di samping lewat e-wallet atau m-banking apa saja. Masukkan nominal persis seperti ini:</p>
+   <div class="nom" id="paynom"></div>
+   <div class="sum" id="paysum"></div>
+   <div class="stack">
+    <button class="btn block" id="paid">Saya sudah bayar</button>
+    <a class="btn ghost block" href="img/qris.jpg" download="QRIS-OTINK.jpg">Simpan gambar QRIS</a>
+    <button class="btn ghost block" onclick="go('co')">Kembali</button>
+   </div>
+  </div>
+ </div>
+</div></main>
+
+<!-- CHECKING -->
+<main id="v-chk" class="view" hidden><div class="wrap"><div class="center">
+ <img src="img/ngantuk.webp" alt="Maskot OTINK menunggu">
+ <div class="spin" aria-hidden="true"></div>
+ <h2>Pembayaran sedang dicek</h2>
+ <p class="sub" style="margin:8px auto 18px">Tekan tombol di bawah supaya admin langsung tahu pesananmu. Pesan WhatsApp sudah terisi otomatis, tinggal kirim dan lampirkan bukti bayar.</p>
+ <div class="card" style="text-align:left;margin-bottom:16px"><div class="sum" id="chksum" style="margin:0"></div></div>
+ <div class="stack"><a class="btn wa block" id="tow" target="_blank" rel="noopener">Konfirmasi ke admin via WhatsApp</a><button class="btn ghost block" onclick="go('home')">Kembali ke beranda</button></div>
+</div></div></main>
+
+<footer><div class="wrap"><img src="img/logo.png" alt="OTINK"><span>OTINK, toko domain. Pembayaran lewat QRIS.</span></div></footer>
+
+<script>
+/* ===== CONFIG: ubah di sini ===== */
+const ADMIN_WA='62882000037553';
+const TLDS=[
+ {t:'.com',p:365000},
+ {t:'.id',p:265000},
+ {t:'.co.id',p:350000,n:'Butuh dokumen identitas'},
+ {t:'.my.id',p:3000},
+ {t:'.web.id',p:3000},
+ {t:'.or.id',p:90000}
+];
+/* ================================= */
+const $=id=>document.getElementById(id);
+const rp=n=>'Rp'+n.toLocaleString('id-ID');
+const V=['home','res','co','pay','chk'];
+let base='',sel=null,buyer={},oid='';
+function go(v){V.forEach(x=>$('v-'+x).hidden=x!==v);scrollTo(0,0)}
+$('plist').innerHTML=TLDS.map(x=>`<div class="price${x.t=='.my.id'||x.t=='.web.id'?' pop':''}"><span>${x.t}</span><b>${rp(x.p)}</b><small>${x.n||'per tahun'}</small></div>`).join('');
+const waLink=t=>`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(t)}`;
+$('navwa').href=waLink('Halo Admin OTINK, saya mau tanya soal domain.');$('navwa').target='_blank';
+
+function clean(s){return s.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split('/')[0].split('.')[0]}
+async function search(raw){
+ const b=clean(raw);
+ if(!/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(b)){$('err').textContent='Pakai huruf, angka, atau tanda hubung saja, ya.';return}
+ $('err').textContent='';base=b;$('q2').value=b;
+ go('res');$('resimg').src='img/bingung.webp';$('restitle').textContent='Mengecek '+b+'...';$('ressub').textContent='Tunggu sebentar, kami cek semua ekstensi.';$('reslist').innerHTML='<div class="card"><div class="spin" style="margin:20px auto"></div></div>';
+ const out=await Promise.all(TLDS.map(async x=>{
+  try{const r=await fetch('/api/check?d='+encodeURIComponent(b+x.t));const j=await r.json();return{...x,s:j.status||'unknown'}}catch(e){return{...x,s:'unknown'}}
+ }));
+ const free=out.filter(x=>x.s!=='taken'),taken=out.filter(x=>x.s==='taken');
+ $('resimg').src=free.length?'img/keren.webp':'img/nangis.webp';
+ $('restitle').textContent=free.length?`${b} masih ada yang tersedia`:`${b} sudah terdaftar semua`;
+ $('ressub').textContent=free.length?'Pilih ekstensi yang kamu mau lalu klik Beli.':'Coba nama lain atau tambah kata di belakangnya.';
+ const row=x=>x.s==='taken'
+  ?`<div class="row taken"><div class="dom">${b}${x.t}</div><span class="tag no">Sudah terdaftar</span></div>`
+  :`<div class="row"><div class="dom">${b}${x.t}${x.s==='available'?'<span class="tag ok">Tersedia</span>':'<span class="tag q">Dicek admin</span>'}${x.n?`<small>${x.n}</small>`:''}</div><span class="pr">${rp(x.p)}</span><button class="btn" data-t="${x.t}">Beli</button></div>`;
+ $('reslist').innerHTML=(free.length?`<h3 class="gh">Belum terdaftar</h3><div class="card">${free.map(row).join('')}</div>`:'')+(taken.length?`<h3 class="gh">Sudah terdaftar</h3><div class="card">${taken.map(row).join('')}</div>`:'')
+  +(out.some(x=>x.s==='unknown')?'<div class="note">Beberapa ekstensi tidak bisa dipastikan otomatis. Admin akan memeriksanya sebelum memproses pesananmu.</div>':'');
+}
+$('f1').onsubmit=e=>{e.preventDefault();search($('q').value)};
+$('f2').onsubmit=e=>{e.preventDefault();search($('q2').value)};
+$('reslist').onclick=e=>{const t=e.target.closest('button[data-t]');if(!t)return;sel=TLDS.find(x=>x.t===t.dataset.t);
+ const sm=`<div><span>Domain</span><b>${base}${sel.t}</b></div><div><span>Durasi</span><span>1 tahun</span></div><div class="t"><span>Total</span><span>${rp(sel.p)}</span></div>`;
+ $('cosum').innerHTML=sm;$('conote').hidden=!sel.n;go('co')};
+$('f3').onsubmit=e=>{e.preventDefault();
+ buyer={nm:$('nm').value.trim(),wa:$('wa').value.trim()};
+ oid='OTK-'+Date.now().toString(36).toUpperCase().slice(-6);
+ $('paynom').textContent=rp(sel.p);
+ $('paysum').innerHTML=`<div><span>Order ID</span><b>${oid}</b></div><div><span>Domain</span><b>${base}${sel.t}</b></div><div><span>Atas nama</span><span>${buyer.nm.replace(/[<>&]/g,'')}</span></div>`;
+ go('pay')};
+$('paid').onclick=()=>{
+ $('chksum').innerHTML=$('paysum').innerHTML+`<div class="t"><span>Dibayar</span><span>${rp(sel.p)}</span></div>`;
+ const m=`Halo Admin OTINK, saya sudah bayar via QRIS.\n\nOrder ID: ${oid}\nDomain: ${base}${sel.t}\nDurasi: 1 tahun\nNominal: ${rp(sel.p)}\nNama: ${buyer.nm}\nWhatsApp: ${buyer.wa}\n`+(sel.n?'\nSaya akan kirim dokumen identitas untuk domain co.id.\n':'')+'\nBukti pembayaran saya lampirkan di chat ini. Mohon dicek, terima kasih.';
+ $('tow').href=waLink(m);go('chk')};
+</script>
+</body>
+</html>
