@@ -243,6 +243,47 @@ label.f span i{font-style:normal;color:var(--muted);font-weight:500}
 .sakura i{position:absolute;top:-20px;width:12px;height:9px;background:#ffd6e7;border-radius:80% 0 80% 0;opacity:.85;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(70px,620px) rotate(520deg);opacity:.2}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* jam operasional */
+.opbar{background:#fff;border-bottom:1px solid var(--line);font-size:13px}
+.opbar .wrap{display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 0;flex-wrap:wrap;text-align:center}
+.opdot{width:9px;height:9px;border-radius:50%;background:var(--bad);flex:none}
+.opbar.open .opdot{background:var(--ok);animation:pl 1.6s infinite}
+.opbar b{color:var(--navy)}
+.opbar a{color:var(--blue);font-weight:700;text-decoration:none}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px}
+@media(max-width:560px){.hours{grid-template-columns:1fr}}
+.hr{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.hr.today{border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.hr .d{font-size:13px;color:var(--muted);font-weight:700}
+.hr .h{font-size:22px;font-weight:900;color:var(--indigo)}
+.hr .h small{font-size:12px;color:var(--muted);font-weight:700}
+.ophint{display:none}
+.ophint.on{display:block;background:#fff4dc;border-color:#f3dba3;color:#7a4b00}
+.ophint b{color:#5b3600}
+
+/* cek dns */
+.dnsbox{background:#fff;border-radius:20px;padding:8px;display:flex;gap:8px;box-shadow:var(--shadow);border:1px solid var(--line);max-width:680px}
+.dnsbox .field{flex:1;display:flex;align-items:center;gap:10px;padding:0 12px;min-width:0}
+.dnsbox input{border:0;outline:0;width:100%;height:50px;font-size:16px;background:transparent;min-width:0}
+@media(max-width:480px){.dnsbox{flex-direction:column}.dnsbox .btn{width:100%}}
+.dns-opt{max-width:680px;margin-top:10px}
+.dns-opt summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue)}
+.dns-opt textarea{margin-top:8px}
+#dnsRes{display:none;margin-top:18px}
+#dnsRes.on{display:block}
+.dr{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #eef3ff}
+.dr:last-child{border-bottom:0}
+.dr .t{font-weight:800;font-size:14px}
+.dr .v{font-size:13px;color:var(--muted);margin-top:2px;word-break:break-word}
+.dr .v code{background:var(--ice);padding:1px 6px;border-radius:6px;font-size:12px;color:var(--indigo)}
+.verdict{margin:14px 18px;padding:12px 14px;border-radius:14px;font-size:13.5px;font-weight:600}
+.verdict.safe{background:#e3f7ec;color:#0b6b3b}
+.verdict.fair{background:#fff4dc;color:#7a4b00}
+.verdict.risk{background:#fde8ea;color:#9a1b28}
+.verdict ul{margin:6px 0 0 18px;font-weight:500}
+.chip.warn{background:#fff4dc;color:#a86a00}
+.chip.info{background:var(--ice);color:var(--indigo)}
 </style>
 </head>
 <body>
@@ -258,6 +299,8 @@ label.f span i{font-style:normal;color:var(--muted);font-weight:500}
 <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.2-7.5 9.5-4.4-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.3-4.7A8 8 0 1 1 21 12z"/></symbol>
 </svg>
 
@@ -269,12 +312,15 @@ label.f span i{font-style:normal;color:var(--muted);font-weight:500}
     </a>
     <nav class="menu">
       <a href="#harga" class="hide-m">Harga</a>
+      <a href="#cek-dns" class="hide-m">Cek DNS</a>
       <a href="#dashboard" class="hide-m">Dashboard</a>
       <a href="#cara" class="hide-m">Cara Beli</a>
+      <a href="#jam" class="hide-m">Jam Buka</a>
       <a class="btn btn-primary" style="padding:9px 16px;font-size:14px" id="waTop" href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg> Admin WA</a>
     </nav>
   </div>
 </header>
+<div class="opbar" id="opbar"><div class="wrap"><span class="opdot"></span><span id="opText">Mengecek jam operasional…</span><a href="#jam">Lihat jadwal</a></div></div>
 
 <main>
 <!-- HERO -->
@@ -333,6 +379,36 @@ label.f span i{font-style:normal;color:var(--muted);font-weight:500}
   </div>
 </section>
 
+
+<!-- CEK DNS -->
+<section class="blk" id="cek-dns" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2><small class="jp">診断 · CEK DNS</small>Cek DNS &amp; Status Domain</h2>
+      <p>Lihat domainmu sudah aktif atau belum, nameserver sudah terpasang atau belum, plus pengecekan keamanan dasarnya.</p>
+    </div>
+    <form class="dnsbox" id="dnsF" autocomplete="off">
+      <label class="field"><span class="ic" style="color:var(--blue)"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span>
+        <input id="dnsQ" type="text" inputmode="url" placeholder="contoh: tokokopi.my.id" aria-label="Domain yang dicek DNS-nya" maxlength="120">
+      </label>
+      <button class="btn btn-primary" type="submit" id="dnsBtn">Cek DNS</button>
+    </form>
+    <details class="dns-opt">
+      <summary>Bandingkan dengan nameserver yang kamu pasang (opsional)</summary>
+      <textarea class="inp" id="dnsNS" rows="2" placeholder="ns1.contoh.com, ns2.contoh.com" autocapitalize="off" spellcheck="false" maxlength="200"></textarea>
+    </details>
+    <div id="dnsRes">
+      <div class="res-card dns-card">
+        <div class="res-head">
+          <img id="dnsMascot" src="assets/think.webp" alt="">
+          <div><h3 id="dnsTitle">Mengecek…</h3><p id="dnsSub"></p></div>
+        </div>
+        <div id="dnsRows"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- DASHBOARD -->
 <section class="blk" id="dashboard" style="padding-top:10px">
   <div class="wrap">
@@ -372,6 +448,21 @@ label.f span i{font-style:normal;color:var(--muted);font-weight:500}
     </div>
   </div>
 </section>
+
+<!-- JAM OPERASIONAL -->
+<section class="blk" id="jam" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2><small class="jp">営業時間 · JAM OPERASIONAL</small>Jam Operasional</h2>
+      <p>Pemesanan di luar jam operasional tetap bisa dikirim, dan akan diproses saat jam kerja.</p>
+    </div>
+    <div class="hours">
+      <div class="hr" id="hrWd"><div class="d">Senin – Jumat</div><div class="h">04.00 – 21.00 <small>WIB</small></div></div>
+      <div class="hr" id="hrWe"><div class="d">Sabtu &amp; Minggu</div><div class="h">06.00 – 23.00 <small>WIB</small></div></div>
+    </div>
+    <p class="note" style="max-width:640px"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg> <span id="jamNote"></span></p>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -379,6 +470,7 @@ label.f span i{font-style:normal;color:var(--muted);font-weight:500}
     <div>
       <img class="lw" src="assets/logo-white.png" alt=".OTINK">
       <small>Toko domain · © <span id="yr"></span> .OTINK · Pembayaran via QRIS a.n. Oscar Mandala</small>
+      <small>Jam operasional: Sen–Jum 04.00–21.00 · Sab–Min 06.00–23.00 WIB</small>
       <small><a id="waFoot" href="#" target="_blank" rel="noopener" style="color:#fff;font-weight:700">Chat admin WhatsApp  <svg class="i" aria-hidden="true"><use href="#i-arrow-r"/></svg></a></small>
     </div>
     <img class="mini" src="assets/welcome.webp" alt="">
@@ -413,6 +505,7 @@ label.f span i{font-style:normal;color:var(--muted);font-weight:500}
           <a class="btn btn-ghost" href="assets/qris.jpg" download="QRIS-OTINK.jpg" style="padding:9px 14px;font-size:13px"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> Simpan QRIS</a>
         </div>
         <div class="note">Scan pakai aplikasi bank / e-wallet berlogo QRIS, masukkan nominal <b id="coTotal2"></b>, lalu <b>screenshot bukti bayar</b> — nanti dikirim ke admin lewat WhatsApp.</div>
+        <div class="note ophint" data-ophint></div>
         <label class="chk"><input type="checkbox" id="paid"> Saya sudah membayar sesuai total di atas</label>
         <div class="err" id="err1"><img src="assets/angry.webp" alt=""><span></span></div>
         <div class="nav"><button class="btn btn-primary" data-next="2" type="button">Lanjut isi data  <svg class="i" aria-hidden="true"><use href="#i-arrow-r"/></svg></button></div>
@@ -450,9 +543,10 @@ label.f span i{font-style:normal;color:var(--muted);font-weight:500}
           <img src="assets/welcome.webp" alt="">
           <h3>Mengalihkan ke WhatsApp admin…</h3>
           <p>Pesan aktivasi sudah disiapkan otomatis. Tinggal tekan <b>Kirim</b> dan lampirkan bukti bayar.</p>
+          <div class="note ophint" data-ophint style="margin:0 0 14px"></div>
           <div class="bar"><i id="goBar"></i></div>
           <a class="btn btn-primary" id="goLink" href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg> Buka WhatsApp sekarang</a>
-          <div style="margin-top:10px"><button class="btn btn-ghost" id="goClose" type="button" style="font-size:13px;padding:8px 14px">Tutup</button></div>
+          <div style="margin-top:10px"><button class="btn btn-ghost" id="goDns" type="button" style="font-size:13px;padding:8px 14px;margin-right:6px">Cek DNS domain ini</button><button class="btn btn-ghost" id="goClose" type="button" style="font-size:13px;padding:8px 14px">Tutup</button></div>
         </div>
       </div>
     </div>
@@ -611,8 +705,111 @@ function check(dom){
     });
 }
 
+/* ===== JAM OPERASIONAL (WIB) ===== */
+var HOURS = {wd:{o:4,c:21}, we:{o:6,c:23}};
+var DAYN = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+function pad2(n){return ('0'+n).slice(-2)}
+function hh(h){return pad2(h)+'.00'}
+function wibNow(){ var d=new Date(Date.now()+7*3600000); return {day:d.getUTCDay(), min:d.getUTCHours()*60+d.getUTCMinutes()} }
+function slotOf(day){ return (day===0||day===6)?HOURS.we:HOURS.wd }
+function opState(){
+  var w=wibNow(), sl=slotOf(w.day);
+  if(w.min>=sl.o*60 && w.min<sl.c*60) return {open:true, closeH:sl.c, day:w.day};
+  if(w.min<sl.o*60) return {open:false, nextLabel:'hari ini pukul '+hh(sl.o)+' WIB', day:w.day};
+  var nd=(w.day+1)%7;
+  return {open:false, nextLabel:'besok ('+DAYN[nd]+') pukul '+hh(slotOf(nd).o)+' WIB', day:w.day};
+}
+function paintOps(){
+  var st=opState(), bar=$('#opbar');
+  bar.classList.toggle('open',st.open);
+  $('#opText').innerHTML = st.open
+    ? '<b>Buka sekarang</b> · tutup pukul '+hh(st.closeH)+' WIB'
+    : '<b>Sedang tutup</b> · pesanan diproses '+st.nextLabel;
+  var wd = st.day>=1&&st.day<=5;
+  $('#hrWd').classList.toggle('today',wd); $('#hrWe').classList.toggle('today',!wd);
+  $('#jamNote').textContent = st.open
+    ? 'Admin sedang buka. Pesananmu akan diproses secepatnya.'
+    : 'Admin sedang tutup. Pesanan yang masuk sekarang akan diproses '+st.nextLabel+'.';
+  $$('[data-ophint]').forEach(function(n){
+    n.classList.toggle('on',!st.open);
+    n.innerHTML = st.open?'':'<b>Di luar jam operasional.</b> Kamu tetap bisa memesan sekarang — pesananmu akan diproses '+esc(st.nextLabel)+'.';
+  });
+}
+paintOps(); setInterval(paintOps,30000);
+
+/* ===== CEK DNS ===== */
+function dnsRow(title,chipCls,chipTxt,detail){
+  return '<div class="dr"><div><div class="t">'+title+'</div>'+(detail?'<div class="v">'+detail+'</div>':'')+'</div><span class="chip '+chipCls+'">'+chipTxt+'</span></div>';
+}
+function codeList(a){ return a.map(function(x){return '<code>'+esc(x)+'</code>'}).join(' ') }
+var dnsRun=0;
+function runDns(raw,nsRaw){
+  var dom=String(raw||'').toLowerCase().trim().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/?#]/)[0];
+  var box=$('#dnsRes'), rows=$('#dnsRows'), mas=$('#dnsMascot'), tt=$('#dnsTitle'), sb=$('#dnsSub'), btn=$('#dnsBtn');
+  box.classList.add('on');
+  if(!/^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/.test(dom)){
+    mas.src='assets/angry.webp'; tt.textContent='Nama domain belum valid'; sb.textContent='Contoh: tokokopi.my.id'; rows.innerHTML='';
+    box.scrollIntoView({behavior:'smooth',block:'nearest'}); return;
+  }
+  var run=++dnsRun; btn.disabled=true;
+  mas.src='assets/think.webp'; tt.innerHTML='Mengecek DNS <b>'+esc(dom)+'</b> …'; sb.textContent='Cek nameserver, IP, SSL, dan keamanan dasar.';
+  rows.innerHTML='<div class="dr"><span class="spin"></span></div>';
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  var url='/api/dns?domain='+encodeURIComponent(dom)+(nsRaw?'&ns='+encodeURIComponent(nsRaw):'');
+  timeoutFetch(url,25000).then(function(r){ if(!r.ok) throw new Error('api'); return r.json() }).then(function(j){
+    if(run!==dnsRun) return; btn.disabled=false;
+    if(!j||j.error) throw new Error('bad');
+    paintDns(j);
+  }).catch(function(){
+    if(run!==dnsRun) return; btn.disabled=false;
+    mas.src='assets/cry.webp'; tt.textContent='Gagal mengecek DNS'; sb.textContent='Server pengecek sedang sibuk. Coba lagi sebentar ya.'; rows.innerHTML='';
+  });
+}
+function paintDns(j){
+  var mas=$('#dnsMascot'), tt=$('#dnsTitle'), sb=$('#dnsSub'), h='';
+  var act=j.status==='active';
+  if(act){ mas.src='assets/happy.webp'; tt.innerHTML='<b>'+esc(j.domain)+'</b> sudah aktif'; sb.textContent='Domain sudah punya nameserver dan mengarah ke IP.'; }
+  else if(j.status==='delegated_no_ip'){ mas.src='assets/think.webp'; tt.innerHTML='<b>'+esc(j.domain)+'</b> nameserver sudah ada, belum mengarah'; sb.textContent='Nameserver terpasang, tapi record A/AAAA (IP) belum diisi.'; }
+  else { mas.src='assets/sleepy.webp'; tt.innerHTML='<b>'+esc(j.domain)+'</b> belum aktif'; sb.textContent='Belum ada nameserver terdeteksi. Bisa jadi belum diaktivasi admin, atau perubahan belum menyebar.'; }
+
+  h+=dnsRow('Status domain', act?'ok':(j.status==='delegated_no_ip'?'warn':'bad'), act?'Aktif':(j.status==='delegated_no_ip'?'Belum mengarah':'Belum aktif'), '');
+  h+=dnsRow('Nameserver', j.nameservers.length?'ok':'bad', j.nameservers.length?'Terpasang':'Belum terpasang', j.nameservers.length?codeList(j.nameservers):'Tidak ada NS terdeteksi.');
+  if(j.nsMatch){
+    var m=j.nsMatch, d='';
+    if(m.missing.length) d+='Belum terdeteksi: '+codeList(m.missing)+'<br>';
+    if(m.extra.length) d+='NS lain yang terbaca: '+codeList(m.extra);
+    h+=dnsRow('Sesuai nameserver yang kamu pasang', m.ok?'ok':'bad', m.ok?'Sesuai':'Belum sesuai', d||'Semua nameserver yang kamu isi sudah terbaca.');
+  }
+  var propMap={synced:['ok','Merata','Google DNS dan Cloudflare membaca hasil yang sama.'],partial:['warn','Belum merata','Hasil Google DNS dan Cloudflare berbeda. Tunggu propagasi (bisa sampai 24 jam).'],none:['bad','Belum ada','Belum ada data DNS yang terbaca.']};
+  var pm=propMap[j.propagation]||propMap.none; h+=dnsRow('Propagasi DNS',pm[0],pm[1],pm[2]);
+  var ips=(j.ip.a||[]).concat(j.ip.aaaa||[]);
+  h+=dnsRow('IP / Hosting', ips.length?'ok':'warn', ips.length?'Ada':'Kosong', ips.length?codeList(ips.slice(0,4)):'Record A / AAAA belum diatur.');
+  if(j.https){
+    var hs=j.https, c=hs.ssl==='valid'?'ok':(hs.ssl==='invalid'?'bad':'warn');
+    var t=hs.ssl==='valid'?'Valid':(hs.ssl==='invalid'?'Bermasalah':'Tidak terbaca');
+    var dd=hs.ssl==='valid'?('Website merespons HTTPS (kode '+hs.status+').'):(hs.ssl==='invalid'?'Sertifikat SSL tidak valid / kedaluwarsa.':'Server belum merespons di HTTPS.');
+    h+=dnsRow('SSL / HTTPS',c,t,dd);
+  }
+  h+=dnsRow('DNSSEC', j.dnssec?'ok':'info', j.dnssec?'Aktif':'Belum aktif', 'Tanda tangan digital agar DNS tidak dipalsukan (opsional).');
+  if(j.status!=='inactive'){
+    var mx=j.mail.mx||[];
+    h+=dnsRow('Email (MX)', mx.length?'ok':'info', mx.length?'Ada':'Tidak ada', mx.length?codeList(mx.slice(0,3)):'Belum ada record email.');
+    if(mx.length){
+      h+=dnsRow('SPF', j.mail.spf?'ok':'warn', j.mail.spf?'Ada':'Belum ada','');
+      h+=dnsRow('DMARC', j.mail.dmarc?'ok':'warn', j.mail.dmarc?'Ada':'Belum ada','');
+    }
+    h+=dnsRow('CAA', j.caa?'ok':'info', j.caa?'Diatur':'Belum diatur','Membatasi siapa yang boleh menerbitkan SSL untuk domainmu (opsional).');
+  }
+  var vm={safe:['safe','Aman. Tidak ada masalah keamanan penting yang terdeteksi.'],fair:['fair','Cukup aman, tapi ada hal yang sebaiknya dibereskan:'],risk:['risk','Perlu perhatian:'],na:['fair','Pengecekan keamanan baru bisa dilakukan setelah domain aktif dan mengarah ke IP.']};
+  var v=vm[j.security]||vm.na, items=(j.issues||[]).filter(function(x){return x.level!=='info'});
+  h+='<div class="verdict '+v[0]+'">'+v[1]+(items.length&&j.security!=='safe'?'<ul>'+items.map(function(x){return '<li>'+esc(x.text)+'</li>'}).join('')+'</ul>':'')+'</div>';
+  h+='<div class="dr" style="font-size:12px;color:var(--muted);border:0"><span>Dicek: '+esc(new Date(j.checkedAt).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'}))+' WIB. Nameserver baru bisa butuh hingga 24 jam untuk menyebar.</span></div>';
+  $('#dnsRows').innerHTML=h;
+}
+$('#dnsF').addEventListener('submit',function(e){ e.preventDefault(); runDns($('#dnsQ').value,$('#dnsNS').value) });
+
 /* ===== CHECKOUT ===== */
-var order = null, step = 1;
+var order = null, step = 1, lastNs = [];
 var co = $('#co');
 function openCheckout(dom,x){
   order = {domain:dom, tld:x.t, price:x.p, years:1};
@@ -692,7 +889,7 @@ $('#finish').addEventListener('click',function(){
     if(!vals[0]||!vals[1]){ showErr('err3','Minimal isi Nameserver 1 dan 2, atau pilih “Nanti / pakai default admin”.'); return }
     for(var i=0;i<vals.length;i++){ if(vals[i]){ if(!NS_RE.test(vals[i])){ showErr('err3','Nameserver '+(i+1)+' belum valid (contoh: ns1.contoh.com).'); return } ns.push(vals[i]) } }
   }
-  clearErr('err3');
+  clearErr('err3'); lastNs = ns.slice();
   var id = 'OTK-'+Date.now().toString(36).toUpperCase().slice(-6);
   var total = order.price*order.years;
   var lines = [
@@ -712,11 +909,17 @@ $('#finish').addEventListener('click',function(){
   if(ns.length){ lines.push('Nameserver:'); ns.forEach(function(n,i){ lines.push((i+1)+'. '+n) }) }
   else lines.push('Nameserver: belum ada / pakai default admin');
   if(d.note){ lines.push(''); lines.push('Catatan: '+d.note) }
+  var os=opState(); if(!os.open){ lines.push(''); lines.push('Pesan dikirim di luar jam operasional, mohon diproses saat jam kerja ('+os.nextLabel+').') }
   lines.push(''); lines.push('Bukti pembayaran saya lampirkan di chat ini. Mohon segera diaktifkan ya, terima kasih.');
   var url = waLink(lines.join('\n'));
   $('#goLink').href = url; goStep(4);
   var bar=$('#goBar'); bar.style.transition='none'; bar.style.width='0'; void bar.offsetWidth; bar.style.transition=''; bar.style.width='100%';
   clearTimeout(goTimer); goTimer=setTimeout(function(){ window.location.href=url },1700);
+});
+
+$('#goDns').addEventListener('click',function(){
+  var dm=order&&order.domain; closeCheckout();
+  if(dm){ $('#dnsQ').value=dm; $('#dnsNS').value=lastNs.join(', '); if(lastNs.length) $('.dns-opt').open=true; $('#cek-dns').scrollIntoView({behavior:'smooth'}); runDns(dm,lastNs.join(',')) }
 });
 
 /* QRIS lightbox */
