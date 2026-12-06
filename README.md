@@ -16,7 +16,7 @@ Jam operasional (WIB): ubah variabel HOURS di index.html (wd = Senin-Jumat, we =
 - Frontend: bubble chat di index.html. API key TIDAK ada di frontend.
 - api/chat.js  → endpoint aman (token HMAC, cek origin, rate limit, validasi & sanitasi input, filter bocor prompt).
 - api/_sop.js  → kepribadian & SOP Uta (server only). Ubah harga di sini juga kalau ubah TLDS di index.html.
-Konfigurasi: api/_config.js (sudah terisi). Environment Variable Vercel bernama sama akan menggantikannya.
+Konfigurasi: api/_config.js sudah terisi (provider Groq, model, secret). SATU-SATUNYA yang wajib kamu isi: Environment Variable CHAT_API_KEY di Vercel (key Groq).
 - CHAT_API_KEY   (wajib) API key AI
 - CHAT_SECRET    (wajib) string acak >= 32 karakter, contoh hasil: openssl rand -hex 32
 - CHAT_MODEL     (opsional) default claude-haiku-5-5
