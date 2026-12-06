@@ -11,3 +11,15 @@ Deploy: push folder ini ke GitHub → Import di Vercel (Framework: Other, tanpa 
 Ganti nomor admin: variabel ADMIN_WA di index.html (format 62xxxxxxxxxxx).
 
 Jam operasional (WIB): ubah variabel HOURS di index.html (wd = Senin-Jumat, we = Sabtu-Minggu).
+
+## Live chat Uta (AI)
+- Frontend: bubble chat di index.html. API key TIDAK ada di frontend.
+- api/chat.js  → endpoint aman (token HMAC, cek origin, rate limit, validasi & sanitasi input, filter bocor prompt).
+- api/_sop.js  → kepribadian & SOP Uta (server only). Ubah harga di sini juga kalau ubah TLDS di index.html.
+Konfigurasi: api/_config.js (sudah terisi). Environment Variable Vercel bernama sama akan menggantikannya.
+- CHAT_API_KEY   (wajib) API key AI
+- CHAT_SECRET    (wajib) string acak >= 32 karakter, contoh hasil: openssl rand -hex 32
+- CHAT_MODEL     (opsional) default claude-haiku-5-5
+- CHAT_PROVIDER  (opsional) anthropic (default) atau openai (Groq/OpenRouter/dll, wajib isi CHAT_BASE_URL & CHAT_MODEL)
+- UPSTASH_REDIS_REST_URL & UPSTASH_REDIS_REST_TOKEN (disarankan, gratis) agar rate limit akurat
+- CHAT_DAILY_CAP (opsional) batas pesan/hari, default 3000
